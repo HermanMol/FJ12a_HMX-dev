@@ -1,1 +1,4 @@
 ~\10_wrk\80_tools\!about_80_tools.txt
+
+Project specific tools.
+Generic HMX tools are in repo git@github.com:HermanMol/hmxt.git

@@ -2,7 +2,7 @@ create or replace package ut_hmx_log
 as
 
 -- Generated using hmx_utplsql_utl.generate_test_package_spec on 2026-11-16 16:37:35 +01:00
--- Modified: Who, when?
+-- Modified: V03 = HMO, 2026-11-20 08:47:51
 
     --%suite(FJ12a_hmx_log)
     --%suitepath(HMXTESTS.hmx_log)
@@ -140,13 +140,21 @@ as
     --%test(add_tags#033[pi_tags,C])
     procedure add_tags#033;
 
+    -- Modified V03
     --%tags(utPLSQL_v3.2.4.)
-    --%test(C=get_app_user#034)
-    procedure get_app_user#034;
+    --%test(C=get_app_user#034a)
+    procedure get_app_user#034a;
+    --%tags(utPLSQL_v3.2.4.)
+    --%test(C=get_app_user#034b)
+    procedure get_app_user#034b;
 
+    -- Modified V03
     --%tags(utPLSQL_v3.2.4.)
-    --%test(set_app_user#035[pi_app_user,C; pi_from_sys,?UT?])
-    procedure set_app_user#035;
+    --%test(set_app_user#035a[pi_app_user,C; pi_from_sys,?UT?])
+    procedure set_app_user#035a;
+    --%tags(utPLSQL_v3.2.4.)
+    --%test(set_app_user#035b[pi_app_user,C; pi_from_sys,?UT?])
+    procedure set_app_user#035b;
 
     --%tags(utPLSQL_v3.2.4.)
     --%test(N=f_log_msg#036[pi_log_msg,C; pi_log_level,N; pi_log_type,C; pi_log_scope,C; pi_log_tags,C; pi_log_opt,N; pi_object_type,C; pi_skip_units,C])

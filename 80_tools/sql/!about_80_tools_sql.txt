@@ -1,1 +1,4 @@
 ~\10_wrk\80_tools\sql\!about_80_tools_sql.txt
+
+Project specific SQL tools.
+Generic HMX tools see git@github.com:HermanMol/hmxt.git
