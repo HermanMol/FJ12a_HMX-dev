@@ -11,7 +11,7 @@ as
     - Verify the generated package; search for the "?UT?" string in the source.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-11-12 15:24:49 +01:00
+.HMX_OBJECT_VERSION: 2026-11-30 11:34:16 +01:00
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 
@@ -385,6 +385,11 @@ as
         lprt(0,'-- Generated using hmx_utplsql_utl.generate_test_package_body on ' || to_char(current_timestamp,'yyyy-mm-dd hh24:mi:ss TZH:TZM') );
         lprt(0,'-- Modified: Who, when?');
         lprt;
+        lprt(4,'-- Constants k_nulls_are_equal and k_nulls_not_equal to distinguish from possible TRUE/FALSE tests');
+        lprt(4,'-- Using 1=1 resp. 0=1 to avoid a replace-all edit to mess-up this definition.');
+        lprt(4,'k_nulls_are_equal   constant boolean := (1=1);');
+        lprt(4,'k_nulls_not_equal   constant boolean := (0=1);');
+        lprt;
         lprt(4,'--#suite(' || get_suite(pi_suite => pi_suite) || ')');
         if pi_suitepath is not null
         then
@@ -455,7 +460,7 @@ as
             end if;
             -- Example of the assertion
             lprt(8,'-- Assert');
-            lprt(8,'ut.expect(l_actual).to_equal(l_expect, a_nulls_are_equal => true );');
+            lprt(8,'ut.expect(l_actual).to_equal(a_expected => l_expect, a_nulls_are_equal => k_nulls_are_equal );');
             lprt(4,'end ' || lower(r_methods.method_name)  || '#' || trim(to_char(l_subpgmnr,'000')) || ';');
 
         end loop object_methods;

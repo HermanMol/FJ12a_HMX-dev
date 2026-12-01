@@ -11,23 +11,18 @@ Package must be invoker rights (AUTHID CURRENT_USER)
 See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-11-06 15:21:36 +01:00
+.HMX_OBJECT_VERSION: 2026-12-01 16:56:12 +01:00
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 
 ** </hmx-annotations> */
 
-    -- Constants related to this package
-    -- For pi_log_opt to control additional logging using bitwise value (BITAND)
-    k_log_call_stack      constant number(1,0) := 1;
-    k_log_error_backtrace constant number(1,0) := 2;
-    k_add_cached_msg      constant number(1,0) := 4;
-    k_force_logging       constant number(1,0) := 8;
-
     -- Public constants.
-    
-    -- Log message type, predefined constants
-    k_info        constant varchar2(8) := 'INFO';  -- default
+
+    k_max_log_rate_default  constant number := 50;
+
+    -- Log message type
+    k_info        constant varchar2(8) := 'INFO';       -- default
     k_tech        constant varchar2(8) := 'TECH';
     k_func        constant varchar2(8) := 'FUNC';
     k_trace       constant varchar2(8) := 'TRACE';
@@ -36,23 +31,23 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     k_testing     constant varchar2(8) := 'TESTING';
     k_auditing    constant varchar2(8) := 'AUDIT';
     k_security    constant varchar2(8) := 'SECURITY';
-    k_logging     constant varchar2(8) := 'LOGGING';   -- internally hmx_log usage
-    
-    -- Log message level, predefined constants
+    k_logging     constant varchar2(8) := 'INTERNAL';    -- intended for internally hmx_log usage
+
+    -- Log message level
     -- For Message Types TRACE and DEBUG the logged level will be negative and indicate at which the
     -- call stack level the log message was issued.
-    k_no_level    constant number(2,0) :=  0; -- default
-    k_cache       constant number(2,0) :=  5; -- cache the message i.s.o. immediately writing it to the log table
+    k_no_level    constant number(2,0) :=  0;   -- default
+    k_cache       constant number(2,0) :=  5;   -- cache the message i.s.o. immediately writing it to the log table
     k_normal      constant number(2,0) := 10;
     k_attention   constant number(2,0) := 15;
     k_warning     constant number(2,0) := 20;
-    k_error       constant number(2,0) := 25; -- possible to recover/continue
-    k_severe      constant number(2,0) := 30; -- more serious error that just an error
-    k_critical    constant number(2,0) := 35; -- unrecoverable, abort processing
-    k_force       constant number(2,0) := 99; -- just force log without any other reason
+    k_error       constant number(2,0) := 25;   -- possible to recover/continue
+    k_severe      constant number(2,0) := 30;   -- more serious error that just an error
+    k_critical    constant number(2,0) := 35;   -- unrecoverable, abort processing
+    k_force       constant number(2,0) := 99;   -- just force log without any other reason
 
-    -- Log message scope, predefined constants
-    k_anyone      constant varchar2 (10) := 'ANYONE';  -- default
+    -- Log message scope
+    k_anyone      constant varchar2 (10) := 'ANYONE';   -- default
     k_developer   constant varchar2 (10) := 'DEVELOPER';
     k_tester      constant varchar2 (10) := 'TESTER';
     k_admin       constant varchar2 (10) := 'ADMIN';
@@ -62,6 +57,12 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
     -- Log running a script: object_type = k_script
     k_script      constant varchar2 (06) := 'SCRIPT';
+
+    -- For pi_log_opt to control additional logging using bitwise value (BITAND)
+    k_log_call_stack      constant number(1,0) := 1;
+    k_log_error_backtrace constant number(1,0) := 2;
+    k_add_cached_msg      constant number(1,0) := 4;
+    k_force_logging       constant number(1,0) := 8;
 
     -- Returned from f_log_msg when logging was skipped, because of why.
     -- Using decimals because these cannot be primary key values of the HMX_LOG_DATA rows.
@@ -79,7 +80,7 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     function fk_testing     return varchar2 deterministic;
     function fk_auditing    return varchar2 deterministic;
     function fk_security    return varchar2 deterministic;
-    function fk_logging     return varchar2 deterministic;
+    function fk_internal    return varchar2 deterministic;
 
     -- Log message level, predefined constants
     -- For Message Types TRACE and DEBUG the logged level will be negative and indicate at which the
@@ -224,7 +225,7 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     -- When the process exceeds this number withinh 1 second , ALL logging is suppressed until
     -- the time frame is done.
     -- The value returned from this function is the old value.
-    -- Allowed values for pi_rate: between 1 and 1000 (inclusive). When an invalid value is 
+    -- Allowed values for pi_rate: between 1 and 1000 (inclusive). When an invalid value is
     -- specified the default messages / second is used. The pi_rate is "FLOOR"-ed.
     function set_max_log_rate
         (pi_rate  in number := null
@@ -255,7 +256,7 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
     -- ---------------------------------------------------------------------------------------------
     -- Procedure to add a message to the message stack for possible later print
-    procedure cache_msg 
+    procedure cache_msg
         (pi_log_msg in varchar2
         );
 
@@ -307,13 +308,16 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
     -- ---------------------------------------------------------------------------------------------
     -- Public function that returns the timestamp that the last record was written to the 
-    -- HMX_LOG_DATA table.
+    -- HMX_LOG_DATA table in this session or in another process.
     function get_last_logtime
+        (pi_process_id in varchar2 := null)
     return timestamp with time zone;
 
     -- ---------------------------------------------------------------------------------------------
-    -- Public function that returns the last HMX_LOG_DATA.LOG_PKID issued in this session
+    -- Public function that returns the last log table HMX_LOG_DATA.LOG_PKID issued in this session
+    -- (from the private value) or in another process.
     function get_last_log_pkid
+        (pi_process_id in varchar2 := null)
     return number;
 
 end hmx_log;

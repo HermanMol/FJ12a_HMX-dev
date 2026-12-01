@@ -10,7 +10,7 @@ Package must be invoker rights (AUTHID CURRENT_USER)
 See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-11-06 15:58:15 +01:00
+.HMX_OBJECT_VERSION: 2026-12-01 16:56:16 +01:00
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 
@@ -20,8 +20,6 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     k_nill       constant varchar2(4)  := 'Nill';                       -- to differ from the standard NULL
     k_lf         constant varchar2(1)  := hmx_utl.k_lf;                 -- ASCII Line Feed
     k_1q         constant varchar2(1)  := hmx_utl.k_1q;                 -- ASCII single quote
-
-    k_max_log_rate_default  constant number := 50;
 
     -- Private global variables
     -- Private stack to cache messages e.g. to log in case of an exception.
@@ -48,18 +46,18 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     -- Log message level, predefined constants
     -- For Message Types TRACE and DEBUG the logged level will be negative and indicate at which
     -- call stack level the log message was issued.
-    function fk_no_level    return number   deterministic is begin return k_no_level ; end;  -- default
-    function fk_cache       return number   deterministic is begin return k_cache    ; end;  -- cache the message i.s.o. immediately writing it to the log table
+    function fk_no_level    return number   deterministic is begin return k_no_level ; end;     -- default
+    function fk_cache       return number   deterministic is begin return k_cache    ; end;     -- cache the message i.s.o. immediately writing it to the log table
     function fk_normal      return number   deterministic is begin return k_normal   ; end;
     function fk_attention   return number   deterministic is begin return k_attention; end;
     function fk_warning     return number   deterministic is begin return k_warning  ; end;
-    function fk_error       return number   deterministic is begin return k_error    ; end; -- possible to recover/continue
-    function fk_severe      return number   deterministic is begin return k_severe   ; end; -- more serious error that just an error
-    function fk_critical    return number   deterministic is begin return k_critical ; end; -- unrecoverable, abort processing
-    function fk_force       return number   deterministic is begin return k_force    ; end; -- just force log without any other reason
+    function fk_error       return number   deterministic is begin return k_error    ; end;     -- possible to recover/continue
+    function fk_severe      return number   deterministic is begin return k_severe   ; end;     -- more serious error that just an error
+    function fk_critical    return number   deterministic is begin return k_critical ; end;     -- unrecoverable, abort processing
+    function fk_force       return number   deterministic is begin return k_force    ; end;     -- just force log without any other reason
     -- Log message type, predefined constants
     -- INFO/TECH/FUNC, TRACE, DEVELOP, DEBUG, TESTING, AUDIT, SECURITY
-    function fk_info        return varchar2 deterministic is begin return k_info    ; end;  -- default
+    function fk_info        return varchar2 deterministic is begin return k_info    ; end;      -- default
     function fk_tech        return varchar2 deterministic is begin return k_tech    ; end;
     function fk_func        return varchar2 deterministic is begin return k_func    ; end;
     function fk_trace       return varchar2 deterministic is begin return k_trace   ; end;
@@ -68,10 +66,10 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
     function fk_testing     return varchar2 deterministic is begin return k_testing ; end;
     function fk_auditing    return varchar2 deterministic is begin return k_auditing; end;
     function fk_security    return varchar2 deterministic is begin return k_security; end;
-    function fk_logging     return varchar2 deterministic is begin return k_logging ; end; -- internally hmx_log usage
+    function fk_internal    return varchar2 deterministic is begin return k_logging ; end;      -- intended for internally hmx_log usage
     -- Log message scope, predefined constants
     -- DEVELOPER, TESTER, ADMIN, OPERATIONS, USER, KEYUSER
-    function fk_anyone      return varchar2 deterministic is begin return k_anyone    ; end;  -- default
+    function fk_anyone      return varchar2 deterministic is begin return k_anyone    ; end;    -- default
     function fk_developer   return varchar2 deterministic is begin return k_developer ; end;
     function fk_tester      return varchar2 deterministic is begin return k_tester    ; end;
     function fk_admin       return varchar2 deterministic is begin return k_admin     ; end;
@@ -212,12 +210,31 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
     -- ---------------------------------------------------------------------------------------------
     -- Public function that returns the timestamp that the last record was written to the 
-    -- HMX_LOG_DATA table.
+    -- HMX_LOG_DATA table in this session or in another process.
     function get_last_logtime
+        (pi_process_id in varchar2 := null)
     return timestamp with time zone
     as
+        l_last_logtime          timestamp with time zone;
     begin
-        return s_last_logtime;
+        if pi_process_id is null
+        then
+            l_last_logtime := s_last_logtime;
+        else
+            <<get_last_log_record>>
+            begin
+                select max(log_time)
+                into l_last_logtime
+                from hmx_log_data
+                where log_process = pi_process_id;
+            exception
+                when no_data_found
+                then
+                    l_last_logtime := null;
+            end get_last_log_record;
+        end if;
+        
+        return l_last_logtime;
     end get_last_logtime;
 
     -- ---------------------------------------------------------------------------------------------
@@ -986,11 +1003,31 @@ See schema trigger HMX_DDL_LOGGING for DDL-logging.
 
     -- ---------------------------------------------------------------------------------------------
     -- Public function that returns the last log table HMX_LOG_DATA.LOG_PKID issued in this session
+    -- (from the private value) or in another process.
     function get_last_log_pkid
+        (pi_process_id in varchar2 := null)
     return number
     as
+        l_log_pkid hmx_log_data.log_pkid%type := null;
     begin
-        return s_last_log_pkid_written;
+        if pi_process_id is null
+        then
+            l_log_pkid := s_last_log_pkid_written;
+        else
+            <<get_last_log_record>>
+            begin
+                select max(log_pkid)
+                into l_log_pkid
+                from hmx_log_data
+                where log_process  = pi_process_id;
+            exception
+                when no_data_found
+                then
+                    l_log_pkid := 0;
+            end get_last_log_record;
+        end if;
+        
+        return l_log_pkid;
     end get_last_log_pkid;
 
 -- -------------------------------------------------------------------------------------------------

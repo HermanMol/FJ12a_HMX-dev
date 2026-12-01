@@ -1,8 +1,27 @@
 create or replace package ut_hmx_log
 as
 
--- Generated using hmx_utplsql_utl.generate_test_package_spec on 2026-11-16 16:37:35 +01:00
--- Modified: V03 = HMO, 2026-11-20 08:47:51
+/* <hmx-annotations>
+
+.HMX_OBJECT_USAGE: Unit test package HMX_LOG
+
+.HMX_OBJECT_NOTES:
+    Generated using hmx_utplsql_utl.generate_test_package_spec on 2026-11-16 16:37:35 +01:00
+    Intented to be used with utPLSQL
+    Modified: V03 = HMO, 2026-11-20 08:47:51
+    Added: V06 = HMO, 2026-12-01 17:20:25
+
+.HMX_DEVELOPER_NOTES: See HMX General Developer Notes
+.HMX_OBJECT_VERSION: 2026-12-01 17:40:41 +01:00
+.HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
+.HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
+
+** </hmx-annotations> */
+
+    -- Added: V06 = HMO, 2026-12-01 17:20:25
+    exv_process_id number := -20001;
+    exn_process_id exception;
+    pragma exception_init(exn_process_id, -20001); -- = exv_process_id
 
     --%suite(FJ12a_hmx_log)
     --%suitepath(HMXTESTS.hmx_log)
@@ -45,8 +64,8 @@ as
     procedure fk_security#009;
 
     --%tags(utPLSQL_v3.2.4.)
-    --%test(C=fk_logging#010)
-    procedure fk_logging#010;
+    --%test(C=fk_internal#010)
+    procedure fk_internal#010;
 
     --%tags(utPLSQL_v3.2.4.)
     --%test(N=fk_no_level#011)
@@ -219,6 +238,23 @@ as
     --%tags(utPLSQL_v3.2.4.)
     --%test(N=get_last_log_pkid#051)
     procedure get_last_log_pkid#051;
+
+    -- MANUALLY ADDED TESTS ========================================================================
+
+    -- ---------------------------------------------------------------------------------------------
+    -- Purpose: Verify that a message is logged when the message has a log level greate-equal than
+    -- the minimum log level.
+    -- Added V06
+    --%tags(utPLSQL_v3.2.4.)
+    --%test(N=verify_minimum_log_level_ge#052)
+    procedure verify_minimum_log_level_ge#052;
+
+    -- ---------------------------------------------------------------------------------------------
+    -- Purpose: Verify the last log_pkid was taken from another process.
+    -- Added V06
+    --%tags(utPLSQL_v3.2.4.)
+    --%test(N=get_last_log_pkid#053[pi_process_id,C])
+    procedure get_last_log_pkid#053;
 
     --%endcontext
     -- Number of tests generated: 51
