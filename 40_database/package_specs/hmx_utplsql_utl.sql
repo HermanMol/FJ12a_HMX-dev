@@ -13,12 +13,17 @@ as
     - Verify the generated package; search for the "?UT?" string in the source.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-11-12 15:24:42 +01:00
+.HMX_OBJECT_VERSION: 2026-12-02 18:39:09 +01:00 v002
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 
 ** </hmx-annotations> */
 
+    -- ---------------------------------------------------------------------------------------------
+    -- public constants
+    -- utPLSQL "specials", see the utPLSQL documentation Running unit tests - Run by tags
+    k_utplsql_tags_any  constant varchar2(3) := 'any';
+    k_utplsql_tags_none constant varchar2(4) := 'none';
 
     -- ---------------------------------------------------------------------------------------------
     -- Public procedure to set the package to test
@@ -55,9 +60,32 @@ as
     deterministic;
 
     -- ---------------------------------------------------------------------------------------------
+    -- Public function to validate one tag.
+    -- Returns:
+    -- - when pi_clean_yn = Y then the cleaned tag or the cleaned default or NULL if that results in empty
+    -- - when pi_clean_yn = N then an optional default is ignored and
+    --      - when the tag is valid:   -> hmx_utl.k_ack  -- Acknowledge OK, but do not use the word OK.
+    --      - when the tag is INvalid: -> hmx_utl.k_nak; -- Negative acknowledge, but do not use the words NOT OK.
+    function validate_one_tag
+        (pi_tag      in varchar2
+        ,pi_clean_yn in varchar2 := hmx_utl.k_no
+        ,pi_default  in varchar2 := null
+        )
+    return varchar2
+    deterministic;
+
+    -- ---------------------------------------------------------------------------------------------
     -- Public procedure to set the tags
+    -- The passed tags are NOT validated!
     procedure set_tags
         (pi_tags    in varchar2
+        );
+
+    -- ---------------------------------------------------------------------------------------------
+    -- Public procedure to add one tag
+    -- The tag is validated and if invalid, the string utPLSQL-tag-Error is added to the tags
+    procedure add_one_tag
+        (pi_tag    in varchar2
         );
 
     -- ---------------------------------------------------------------------------------------------
@@ -124,6 +152,15 @@ as
         ,pi_suitepath       in varchar2 := 'SuitePath?'
         ,pi_context         in varchar2 := 'Context?'
         );
+
+    -- ---------------------------------------------------------------------------------------------
+    -- Public function returning the "test_generated_by_..." tag
+    -- Expected to be the last "vnnn" number on a HMX_OBJECT_VERSION annotation line
+    -- Example: .HMX_OBJECT_VERSION: 2026-11-12 15:24:42 +01:00 v999
+    --   should give v999.
+    -- Concatenate package spec and body into 1 string, like v999v888
+    function get_generated_by_tag
+    return varchar2;
 
 end hmx_utplsql_utl;
 /

@@ -32,7 +32,7 @@ create table hmx_log_data
 alter table hmx_log_data
     annotations
         (add hmx_object_usage    'Herman Mol Extras - Log (Oracle 19+).'
-        ,add hmx_object_notes    'Oracle Annotations are found on ALL_ANNOTATIONS_USAGE view and HMX-annotations extracted from text lines in ALL_SOURCE view.'
+        ,add hmx_object_notes    'Table to hold the logged messages thru packages HMX_LOG -> HMX_LOG_CORE.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
         ,add hmx_object_version  '2026-10-24 15:47:47 +02:00'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
