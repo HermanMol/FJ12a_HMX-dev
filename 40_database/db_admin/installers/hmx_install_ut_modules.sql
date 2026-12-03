@@ -7,10 +7,12 @@ prompt *A: DDL-trigger DISABLED to avoid these unit test module changes being lo
 
 @@..\..\package_specs\ut_hmx_annotations.sql
 @@..\..\package_specs\ut_hmx_session.sql
+@@..\..\package_specs\ut_hmx_log.sql
 @@..\..\package_specs\ut_hmx_utl.sql
 
 @@..\..\package_bodies\ut_hmx_annotations.sql
 @@..\..\package_bodies\ut_hmx_session.sql
+@@..\..\package_bodies\ut_hmx_log.sql
 @@..\..\package_bodies\ut_hmx_utl.sql
 
 @hmx_report_invalid_all
