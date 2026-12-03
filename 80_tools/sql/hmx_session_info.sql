@@ -17,7 +17,7 @@
       set heading off
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-10-28 14:03:04 +01:00
+.HMX_OBJECT_VERSION: 2026-10-28 14:03:04 +01:00 v001
 .HMX_SQLCL_VERSION: 26.3.0.0 build: 26.3.0.260.1620
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git

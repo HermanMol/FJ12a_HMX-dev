@@ -24,7 +24,7 @@ alter table hmx_ddl_log_data
         (add if not exists hmx_object_usage    'Herman Mol Extras - DDL Logging (Oracle 19+).'
         ,add if not exists hmx_object_notes    'Logging changes in the schema DDL.'
         ,add if not exists hmx_developer_notes 'See HMX General Developer Notes. The schema trigger HMX_DDL_LOGGING must be disabled to modify this table.'
-        ,add if not exists hmx_object_version  '2026-10-29 12:02:48 +01:00'
+        ,add if not exists hmx_object_version  '2026-10-29 12:02:48 +01:00 v001'
         ,add if not exists hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add if not exists hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )

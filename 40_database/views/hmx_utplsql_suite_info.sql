@@ -15,7 +15,7 @@ create or replace force view hmx_utplsql_suite_info
         (add hmx_object_usage    'Report of the utPLSQL suites and tests.'
         ,add hmx_object_notes    'This view is based on utPLSQL ut_runner.get_suites_info.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-11-11 16:22:53 +01:00'
+        ,add hmx_object_version  '2026-11-11 16:22:53 +01:00 v001'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         ,add hmx_utplsql_version 'v.3.2.3'

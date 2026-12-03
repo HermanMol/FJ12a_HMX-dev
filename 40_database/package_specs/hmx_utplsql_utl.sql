@@ -13,7 +13,7 @@ as
     - Verify the generated package; search for the "?UT?" string in the source.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-12-02 18:39:09 +01:00 v002
+.HMX_OBJECT_VERSION: 2026-12-03 12:17:44 +01:00 v002
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 

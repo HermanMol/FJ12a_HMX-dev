@@ -11,7 +11,7 @@ create or replace force view hmx_all_object_versions
         (add hmx_object_usage    'This view shows annotation HMX_OBJECT_VERSION of all Oracle Annotations and HMX-annotations.'
         ,add hmx_object_notes    'Oracle Annotations are found on ALL_ANNOTATIONS_USAGE view and HMX-annotations extracted from text lines in ALL_SOURCE view.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-10-22 17:19:02 +02:00'
+        ,add hmx_object_version  '2026-12-03 13:59:47 +01:00 v002'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )
@@ -39,7 +39,8 @@ select owner
     ,object_type
     ,hmx_object_version
     ,'S'                as atn_loc
-    ,hmx_annotations.hmx_version_to_utc(HMX_OBJECT_VERSION,'yyyy-mm-dd hh24:mi:ss') as UTC_version
+    -- HMX_OBJECT_VERSION expected to be like 2026-11-06 15:23:03 +01:00 v999, only need first part
+    ,hmx_annotations.hmx_version_to_utc(substr(HMX_OBJECT_VERSION,1,26),'yyyy-mm-dd hh24:mi:ss') as UTC_version
 from hmx_source_annotations
 union all
 select owner
@@ -47,7 +48,8 @@ select owner
     ,object_type
     ,hmx_object_version
     ,'A'                as atn_loc
-    ,hmx_annotations.hmx_version_to_utc(HMX_OBJECT_VERSION,'yyyy-mm-dd hh24:mi:ss') as UTC_version
+    -- HMX_OBJECT_VERSION expected to be like 2026-11-06 15:23:03 +01:00 v999, only need first part
+    ,hmx_annotations.hmx_version_to_utc(substr(HMX_OBJECT_VERSION,1,26),'yyyy-mm-dd hh24:mi:ss') as UTC_version
 from hmx_oracle_annotations
 ;
 

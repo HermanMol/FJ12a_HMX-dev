@@ -8,7 +8,7 @@ create or replace force view hmx_sys_context_userenv
         (add hmx_object_usage    'This view shows USERENV values, showing <Unknown> when the info_item does not exist.'
         ,add hmx_object_notes    'Values are retrieved using HMX_SESSION.GET_SYS_CONTEXT thus avoiding an exception when an info_item does not exist.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-10-22 10:01:54 +02:00'
+        ,add hmx_object_version  '2026-10-22 10:01:54 +02:00 v001'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )

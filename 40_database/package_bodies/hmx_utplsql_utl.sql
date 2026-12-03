@@ -13,7 +13,7 @@ as
       "hmxgen999" where 999 is the version of this package.
 
 .HMX_DEVELOPER_NOTES: See HMX General Developer Notes
-.HMX_OBJECT_VERSION: 2026-12-02 18:39:03 +01:00 v003
+.HMX_OBJECT_VERSION: 2026-12-03 12:02:15 +01:00 v003
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 
@@ -392,7 +392,8 @@ as
         lprt(0,'as');
         lprt;
         lprt(0,'-- Generated using hmx_utplsql_utl.generate_test_package_spec on ' || to_char(current_timestamp,'yyyy-mm-dd hh24:mi:ss TZH:TZM') );
-        lprt(0,'-- Modified: Who, when?');
+        lprt(0,'-- Modifications:');
+        lprt(0,'-- mod.v01 = Who, when?');
         lprt;
         lprt(4,'--%suite(' || get_suite(pi_suite => pi_suite) || ')');
         if pi_suitepath is not null
@@ -478,7 +479,8 @@ as
         lprt(0,'as');
         lprt;
         lprt(0,'-- Generated using hmx_utplsql_utl.generate_test_package_body on ' || to_char(current_timestamp,'yyyy-mm-dd hh24:mi:ss TZH:TZM') );
-        lprt(0,'-- Modified: Who, when?');
+        lprt(0,'-- Modifications:');
+        lprt(0,'-- mod.v01 = Who, when?');
         lprt;
         lprt(4,'-- Constants k_nulls_are_equal and k_nulls_not_equal to distinguish from possible TRUE/FALSE tests');
         lprt(4,'-- Using 1=1 resp. 0=1 to avoid a replace-all edit to mess-up this definition.');

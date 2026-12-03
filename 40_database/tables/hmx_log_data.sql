@@ -34,7 +34,7 @@ alter table hmx_log_data
         (add hmx_object_usage    'Herman Mol Extras - Log (Oracle 19+).'
         ,add hmx_object_notes    'Table to hold the logged messages thru packages HMX_LOG -> HMX_LOG_CORE.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-10-24 15:47:47 +02:00'
+        ,add hmx_object_version  '2026-10-24 15:47:47 +02:00 v001'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )

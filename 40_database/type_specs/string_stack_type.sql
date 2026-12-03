@@ -15,7 +15,7 @@ as object
 .HMX_DEVELOPER_NOTES:
     See HMX General Developer Notes
     Using schema level type t_string_varray50
-.HMX_OBJECT_VERSION: 2021-10-05 08:00:00 +02:00
+.HMX_OBJECT_VERSION: 2021-10-05 08:00:00 +02:00 v001
 .HMX_DB_VERSION: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0
 .HMX_OBJECT_REPO: git@github.com:HermanMol/FJ12a_HMX-dev.git
 

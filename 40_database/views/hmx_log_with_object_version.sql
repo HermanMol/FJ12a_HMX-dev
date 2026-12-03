@@ -33,7 +33,7 @@ create or replace force view hmx_log_with_object_version
         (add hmx_object_usage    'Herman Mol Extras - Logged data using HMX_LOG package with the current object version (Oracle 19+).'
         ,add hmx_object_notes    'Some columns are not directly from HMX_LOG_DATA, but a bit more fancy.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-10-29 18:20:06 +01:00'
+        ,add hmx_object_version  '2026-10-29 18:20:06 +01:00 v001'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )

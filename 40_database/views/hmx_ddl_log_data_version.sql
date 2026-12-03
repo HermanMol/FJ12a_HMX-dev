@@ -23,7 +23,7 @@ create or replace force view hmx_ddl_log_data_version
         (add if not exists hmx_object_usage    'This view shows DDL logged data including the HMX-annotation HMX_OBJECT_VERSION.'
         ,add if not exists hmx_object_notes    'DDL create/alter/drop of objects.'
         ,add if not exists hmx_developer_notes 'See HMX General Developer Notes'
-        ,add if not exists hmx_object_version  '2026-10-29 12:45:48 +01:00'
+        ,add if not exists hmx_object_version  '2026-10-29 12:45:48 +01:00 v001'
         ,add if not exists hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add if not exists hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )

@@ -13,7 +13,7 @@ create or replace force view hmx_all_annotations
         (add hmx_object_usage    'This view shows all annotations, in Oracle Annotations and in HMX-annotations.'
         ,add hmx_object_notes    'Oracle Annotations are found on ALL_ANNOTATIONS_USAGE view and HMX-annotations extracted from text lines in ALL_SOURCE view.'
         ,add hmx_developer_notes 'See HMX General Developer Notes'
-        ,add hmx_object_version  '2026-10-22 09:30:36 +02:00'
+        ,add hmx_object_version  '2026-10-22 09:30:36 +02:00 v001'
         ,add hmx_db_version      'Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production Version 19.33.0.1.0'
         ,add hmx_object_repo     'git@github.com:HermanMol/FJ12a_HMX-dev.git'
         )
